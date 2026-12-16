@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale= 1.0">
+    <title>Connect 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="gameContainer">
+        <header class="gameHeader">
+            <h1>Connect 4</h1>
+            <p>Challenge the bot. Made for Rival</p>
+        </header>
+        
+        <section class="gameInfo">
+            <div class="playerCard active" id="humanCard">
+                <div class="playerDisc red"></div>
+                <div>
+                    <h3>You</h3>
+                    <p id="humanStatus">Your turn</p>
+                </div>
+            </div>
+           
+            <div class="playerCard" id="botCard">
+                <div>
+                    <h3>Bot</h3>
+                    <p id="botStatus">Waiting</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="boardSection">
+            <div id="gameBoard" class="gameBoard"></div>
+        </section>
+
+        <section class="gameControls">
+            <div class="difficultyControl">
+                <label for="difficulty">Bot Difficulty</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            <button id="restartButton">New Game</button>
+        </section>
+
+        <section class="scoreSection">
+            <div>
+                <p>Your Wins</p>
+                <h2 id="humanScore">0</h2>
+            </div>
+           
+            <div>
+                <p>Bot Wins</p>
+                <h2 id="botScore">0</h2>
+            </div>
+
+            <div>
+                <p>Draws</p>
+                <h2 id="drawScore">0</h2>
+            </div>
+        </section>
+
+        <div id="gameMessage" class="gameMessage">Choose a column to make your move</div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
