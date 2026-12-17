@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #eeecdf;
+    color: #20211f;
+    font-family: 'IDM Plex Mono', monospace;
+    padding: 35px 19px;
+}
+
+.gameContainer {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gameHeader {
+    background: #faf8ef;
+    border: 1px solid #252522;
+    border-radius: 6px;
+    box-shadow: 3px 3px 0 #252522;
+    padding: 22px;
+    text-align: center;
+}
+
+.gameHeader p {
+    font-size: 11px;
+    color: #858477;
+}
+
+.gameInfo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.playerCard {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 18px;
+    background: #faf8ef;
+    border: 1px solid #252522;
+    border-radius: 5px;
+    box-shadow: 2px 2px 0 #252522;
+    transition: background 0.2s;
+}
+
+.playerCard.active {
+    background: #e2f1e9;
+    border-color: #269b8d;
+}
+
+.playerCard h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.playerCard p {
+    font-size: 10px;
+    color: #858477;
+}
+
+.playerDisc {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 1px solid #252522;
+    flex-shrink: 0;
+}
+
+.playerDisk.red {
+    background: #d75b52;
+}
+
+.playerDisk.yellow {
+    background: #e6bd55;
+}
+
+.boardSection {
+    background: #faf8ef;
+    border: 1px solid #252522;
+    border-radius: 5px;
+    box-shadow: 3px 3px 0 #252522;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.gameBoard {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+    max-width: 540px;
+    padding: 17px;
+    background: #d7e3da;
+    border: 2px solid #252522;
+    border-radius: 5px;
+    box-shadow: 2px 2px 0 #252522;
+}
+
+.gameCell {
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: 50%;
+    background: #eeecdf;
+    border: 1px solid #252522;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.gameCell:hover {
+    border: 2px solid #269b8d;
+    transform: scale(1.04);
+}
+
+.gameCell.red {
+    background: #d75b52;
+    border: 1px solid #a63e38;
+}
+
+.gameCell.yellow {
+    background: #e6bd55;
+    border: 1px solid #b38db3;
+}
+
+.gameControls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 19px;
+    background: #faf8ef;
+    border: 1px solid #252522;
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 #252522;
+}
+
+.difficultyControl {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.difficultyControl label {
+    font-size: 11px;
+    color: #77776d;
+}
+
+select {
+    padding: 9px 11px;
+    background: #eeecdf;
+    color: #252522;
+    border: 1px solid #252522;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+button {
+    padding: 9px 17px;
+    background: #36b5a5;
+    color: #10211e;
+    border: 1px solid #252522;
+    border-radius: 1px solid #252522;
+    border: 3px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #252522;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #252225;
+}
+
+button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.scoreSection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.scoreSection div {
+    padding: 17px;
+    background: #faf8ef;
+    border: 1px solid #252522;
+    border-radius: 5px;
+    box-shadow: 2px 2px 0 #252522;
+    text-align: center;
+}
+
+.scoreSection p {
+    color: #858477;
+    font-size: 10px;
+    margin-bottom: 9px;
+}
+
+.scoreSection h2 {
+    font-size: 23px;
+    font-weight: 600;
+    color: #269b8d;
+}
+
+.gameMessage {
+    padding: 16px;
+    background: #20211f;
+    color: #e9e7da;
+    border: 1px solid #252522;
+    border-radius: 4px;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 19px 11px;
+    }
+    .gameHeader h1 {
+        font-size: 23px;
+    }
+    .boardSection {
+        padding: 11px;
+    }
+    .gameBoard {
+        gap: 5px;
+        padding: 9px;
+    }
+    .gameInfo {
+        gap: 8px;
+    }
+    .playerCard {
+        padding: 11px;
+    }
+    .gameControls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .difficultyControl {
+        justify-content: space-between;
+    }
+    .scoreSection {
+        gap: 8px;
+    }
+    .scoreSection div {
+        padding: 11px 5px;
+    }
+}
