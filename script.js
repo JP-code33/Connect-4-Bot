@@ -87,20 +87,19 @@ function botMove() {
     if(gameOver) {
         return
     }
-    const availableColumns = []
-    
-    for(let col = 0; col < columns; col++) {
-        if(board[0][col] === 0) {
-            availableColumns.push(col)
-        }
+    const difficulty = document.getElementById("difficulty").value 
+    let depth = 2
+    if(difficulty === "medium") {
+        depth = 4
+    } else if(difficulty === "hard") {
+        depth = 6
     }
-
-    if(availableColumns.length === 0) {
+    const  bestMove = minimax(depth, -Infinity, Infinity, true)
+    if(bestMove.column === null) {
         endGame(0)
         return
     }
-    const randomIndex = Math.floor(Math.random() * availableColumns.length)
-    makeMove(availableColumns[randomIndex], BOT)
+    makeMove(bestMove.column, BOT)
     if(checkWin(BOT)) {
         endGame(BOT)
         return
@@ -112,6 +111,7 @@ function botMove() {
     currentPlayer = HUMAN
     updateTurnDisplay()
     gameMessage.textContent = "Your turn"
+
 }
 
 function checkWin(player) {
@@ -184,6 +184,137 @@ function newGame() {
     createBoard()
     updateTurnDisplay()
     gameMessage.textContent = "Choose a column to make your move"
+}
+
+function getValidLocations() {
+    const validColumns = [3, 2, 4, 1, 5, 0, 6]
+    const availableColumns = []
+    for(const col of validColumns) {
+        if(board[0][col] === 0) {
+            availableColumns.push(0)
+        }
+    }
+    return availableColumns
+}
+
+function getNextOpenRow(col) {
+    for (let row = rows - 1; row >= 0; row--) {
+        if(board[row][col] === 0) {
+            return row
+        }
+    }
+    return -1
+}
+
+function minimax(depth, alpha, beta, maximizingPlayer) {
+    const availableColumns = getValidLocations()
+    const humanWon = checkWin(HUMAN)
+    const botWon = checkWin(BOT)
+    if(botWon) {
+        return {column: null, score: 1000000 + depth}
+    }
+    if(humanWon) {
+        return {column: null, score: -1000000 - depth}
+    }
+    if(availableColumns.length === 0) {
+        return{column: null, score: 0}
+    }
+    if(depth === 0) {
+        return {column: null, score: evaluatePosition()}
+    }
+    if(maximizingPlayer) {
+        let bestScore = -Infinity
+        let bestColumn = availableColumns[0]
+        for(const col of availableColumns) {
+            const row = getNextOpenRow(col)
+            board[row][col] = BOT
+            const result = minimax(depth -1, alpha, beta, false)
+            board[row][col] = 0
+            if(result.score > bestScore) {
+                bestScore = result.score
+                bestColumn = col
+            }
+            alpha = Math.max(alpha, bestScore)
+            if(alpha >= beta) {
+                break
+            }
+        }
+        return {column: bestColumn, score: bestScore}
+    } else {
+        let bestScore = Infinity
+        let bestColumn = availableColumns[0]
+        for(const col of availableColumns) {
+            const row =getNextOpenRow(col)
+            board[row][col] = HUMAN
+            const result = minimax(depth - 1, alpha, beta, true)
+            board[row][col] = 0
+            if(result.score < bestScore) {
+                bestScore = result.score
+                bestColumn = col
+            }
+            beta = Math.min(beta, bestScore)
+            if(alpha >= beta) {
+                break
+            }
+        }
+        return {column: bestColumn, score: bestScore}
+    }
+}
+
+function evaluatePosition() {
+    let score = 0
+    for(let row = 0; row < rows; row++) {
+        if(board[row][3] === BOT) {
+            score += 6
+        }
+    }
+    for(let row = 0; row < rows; row++) {
+        for(let col = 0; col < columns - 3; col++) {
+            const group = [board[row][col], board[row][col + 1], board[row][col + 2], board[row][col + 3]]
+            score += evaluatePosition(group)
+        }
+    }
+    for(let row = 0; row < rows - 3; row++) {
+        for(let col = 0; col < columns; col++) {
+            const group = [board[row][col], board[row + 1][col], board[row + 2][col], board[row + 3][col]]
+            score += evaluatePosition(group)
+        }
+    }
+    for (let row = 0; row < rows - 3; row++) {
+        for(let col = 0; col < columns - 3; col++) {
+            const group = [board[row][col], board[row + 1][col + 1], board[row + 2][col + 2], board[row + 3][col + 3]]
+            score += evaluatePosition(group)
+        }
+    }
+    for(let row = 3; row < rows; row++) {
+        for(let col = 0; col < columns - 3; col++) {
+            const group = [board[row][col], board[row - 1][col + 1], board[row - 2][col + 2], board[row - 3][col + 3]]
+        }   score += evaluatePosition(group)
+    }
+    return score
+}
+
+function evaluateGroup(group) {
+    let score = 0
+    const botPieces = group.filter(cell => cell === BOT).length
+    const humanPieces = group.filter(cell => cell === HUMAN).length
+    const emptySpaces = group.filter(cell => cell === 0).length
+
+    if(botPieces === 4) {
+        score += 100000
+    } else if (botPieces === 3 && emptySpaces === 1) {
+        score += 100
+    } else if(botPieces === 2 && emptySpaces === 2) {
+        score += 10
+    }
+
+    if(humanPieces === 3 && emptySpaces === 1) {
+        score -= 120
+    } else if(humanPieces === 2 && emptySpaces === 2) {
+        score -= 10
+    }
+
+    return score
 }
 
 restartButton.addEventListener("click", newGame)
