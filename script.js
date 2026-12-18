@@ -90,9 +90,9 @@ function botMove() {
     const difficulty = document.getElementById("difficulty").value 
     let depth = 2
     if(difficulty === "medium") {
-        depth = 4
+        depth = 3
     } else if(difficulty === "hard") {
-        depth = 6
+        depth = 4
     }
     const  bestMove = minimax(depth, -Infinity, Infinity, true)
     if(bestMove.column === null) {
@@ -191,7 +191,7 @@ function getValidLocations() {
     const availableColumns = []
     for(const col of validColumns) {
         if(board[0][col] === 0) {
-            availableColumns.push(0)
+            availableColumns.push(col)
         }
     }
     return availableColumns
@@ -271,25 +271,25 @@ function evaluatePosition() {
     for(let row = 0; row < rows; row++) {
         for(let col = 0; col < columns - 3; col++) {
             const group = [board[row][col], board[row][col + 1], board[row][col + 2], board[row][col + 3]]
-            score += evaluatePosition(group)
+            score += evaluateGroup(group)
         }
     }
     for(let row = 0; row < rows - 3; row++) {
         for(let col = 0; col < columns; col++) {
             const group = [board[row][col], board[row + 1][col], board[row + 2][col], board[row + 3][col]]
-            score += evaluatePosition(group)
+            score += evaluateGroup(group)
         }
     }
     for (let row = 0; row < rows - 3; row++) {
         for(let col = 0; col < columns - 3; col++) {
             const group = [board[row][col], board[row + 1][col + 1], board[row + 2][col + 2], board[row + 3][col + 3]]
-            score += evaluatePosition(group)
+            score += evaluateGroup(group)
         }
     }
     for(let row = 3; row < rows; row++) {
         for(let col = 0; col < columns - 3; col++) {
-            const group = [board[row][col], board[row - 1][col + 1], board[row - 2][col + 2], board[row - 3][col + 3]]
-        }   score += evaluatePosition(group)
+            const grp = [board[row][col], board[row - 1][col + 1], board[row - 2][col + 2], board[row - 3][col + 3]]
+        }   score += evaluateGroup(grp)
     }
     return score
 }
