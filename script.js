@@ -16,6 +16,7 @@ let board = []
 let currentPlayer = HUMAN
 let gameOver = false
 let scores = {human: 0, bot: 0, draws: 0}
+let winningCells = []
 
 function createBoard() {
     board = []
@@ -39,6 +40,9 @@ function renderBoard() {
             } else if (board[row][col] === BOT) {
                 cell.classList.add("yellow")
             }
+            if(winningCells.some(position => position.row === row && position.col === col)) {
+                cell.classList.add("winningCell")
+            }
             cell.dataset.row = row
             cell.dataset.col = col
             cell.addEventListener("click", () => {
@@ -56,7 +60,9 @@ function handlePlayerMove(col) {
     if(!makeMove(col, HUMAN)) {
         return
     }
-    if(checkWin(HUMAN)) {
+    const result = checkWin(HUMAN)
+    if(result) {
+        winningCells = result
         endGame(HUMAN)
         return
     }
@@ -100,7 +106,9 @@ function botMove() {
         return
     }
     makeMove(bestMove.column, BOT)
-    if(checkWin(BOT)) {
+    const result = checkWin(BOT)
+    if(result) {
+        winningCells = result
         endGame(BOT)
         return
     }
@@ -121,24 +129,24 @@ function checkWin(player) {
             if(board[row][col] !== player) {
                 continue
             }
-            for(const[rowDirection, colDirection] of directions){
-                let count = 1
+            for(const [rowDirection, colDirection] of directions) {
+                let winningCells = [{row, col}]
                 for(let i = 1; i < 4; i++) {
                     const nextRow = row + rowDirection * i
                     const nextCol = col + colDirection * i
-                    if(nextRow >= 0 && nextRow < rows && nextCol >= 0 && board[nextRow][nextCol] === player) {
-                        count++;
+                    if(nextRow >= 0 && nextRow < rows && nextCol >= 0 && nextCol < columns && board[nextRow][nextCol] === player) {
+                        winningCells.push({row: nextRow, col: nextCol})
                     } else {
                         break
                     }
                 }
-                if (count === 4) {
-                    return true
+                if(winningCells.length === 4) {
+                    return winningCells
                 }
             }
         }
     }
-    return false
+    return null
 }
 
 function isBoardFull() {
@@ -157,6 +165,7 @@ function endGame(winner) {
         scores.draws++
         gameMessage.textContent = "Draw"
     }
+    renderBoard()
     updateScores()
     updateTurnDisplay()
 }
@@ -181,6 +190,7 @@ function updateTurnDisplay() {
 function newGame() {
     gameOver = false
     currentPlayer = HUMAN
+    winningCells = []
     createBoard()
     updateTurnDisplay()
     gameMessage.textContent = "Choose a column to make your move"

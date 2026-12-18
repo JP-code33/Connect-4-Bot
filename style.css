@@ -266,3 +266,9 @@ button:active {
         padding: 11px 5px;
     }
 }
+
+.winningCell {
+    outline: 4px solid #36b5a5;
+    outline-offset: -5px;
+    filter: brightness(1.25);
+}
