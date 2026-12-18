@@ -288,8 +288,9 @@ function evaluatePosition() {
     }
     for(let row = 3; row < rows; row++) {
         for(let col = 0; col < columns - 3; col++) {
-            const grp = [board[row][col], board[row - 1][col + 1], board[row - 2][col + 2], board[row - 3][col + 3]]
-        }   score += evaluateGroup(grp)
+            const group = [board[row][col], board[row - 1][col + 1], board[row - 2][col + 2], board[row - 3][col + 3]]
+            score += evaluateGroup(group)
+        } 
     }
     return score
 }
