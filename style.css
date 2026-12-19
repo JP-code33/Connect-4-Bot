@@ -10,7 +10,7 @@ body {
     min-height: 100vh;
     background: #eeecdf;
     color: #20211f;
-    font-family: 'IDM Plex Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     padding: 35px 19px;
 }
 
@@ -283,4 +283,13 @@ button:active {
     } to {
         transform: translateY(0);
     }
+}
+
+.gameCell.columnHover:not(.red):not(.yellow) {
+    background: #c2ddd2;
+    border-color: #269b8d;
+}
+
+.gameCell:hover.red, .gameCell:hover.yellow {
+    filter: brightness(1.1);
 }

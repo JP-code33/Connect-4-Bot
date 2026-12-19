@@ -47,11 +47,26 @@ function renderBoard() {
             if(lastMove && lastMove.row === row && lastMove.col === col) {
                 cell.classList.add("dropPiece")
             }
-            cell.dataset.row = row
+            
             cell.dataset.col = col
+            cell.addEventListener("mouseenter", () => {
+                const columnCells = gameBaord.querySelectorAll(`[data-col="${col}"]`)
+                columnCells.forEach(columnCell => {
+                    columnCell.classList.add("columnHover")
+                })
+            })
+           
+            cell.addEventListener("mouseenter", () => {
+                const columnCells = gameBaord.querySelectorAll(`[data-col="${col}"]`)
+                columnCells.forEach(columnCell => {
+                    columnCell.classList.remove("columnHover")
+                })
+            })
+
             cell.addEventListener("click", () => {
                 handlePlayerMove(col)
             })
+            
             gameBaord.appendChild(cell)
         }
     }
