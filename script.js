@@ -115,18 +115,23 @@ function botMove() {
         return
     }
     const difficulty = document.getElementById("difficulty").value 
-    let depth = 2
-    if(difficulty === "medium") {
-        depth = 3
-    } else if(difficulty === "hard") {
-        depth = 4
+    let botColumn
+
+    if(difficulty === "easy") {
+        const availableColumns = getValidLocations()
+        const randomIndex = Math.floor(Math.random() * availableColumns.length)
+        botColumn = availableColumns[randomIndex]
+    } else {
+        let depth = difficulty === "medium" ? 3 : 5
+        const bestMove = minimax(depth, -Infinity, Infinity, true)
+        botColumn = bestMove.column
     }
-    const  bestMove = minimax(depth, -Infinity, Infinity, true)
-    if(bestMove.column === null) {
+
+    if(botColumn === null || botColumn === undefined) {
         endGame(0)
         return
     }
-    makeMove(bestMove.column, BOT)
+    makeMove(botColumn, BOT)
     const result = checkWin(BOT)
     if(result) {
         winningCells = result
@@ -139,8 +144,7 @@ function botMove() {
     }
     currentPlayer = HUMAN
     updateTurnDisplay()
-    gameMessage.textContent = "Your turn"
-
+    gameMessage.textContent = "Your Turn"
 }
 
 function checkWin(player) {
