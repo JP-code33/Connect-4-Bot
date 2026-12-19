@@ -17,6 +17,7 @@ let currentPlayer = HUMAN
 let gameOver = false
 let scores = {human: 0, bot: 0, draws: 0}
 let winningCells = []
+let lastMove = null
 
 function createBoard() {
     board = []
@@ -43,6 +44,9 @@ function renderBoard() {
             if(winningCells.some(position => position.row === row && position.col === col)) {
                 cell.classList.add("winningCell")
             }
+            if(lastMove && lastMove.row === row && lastMove.col === col) {
+                cell.classList.add("dropPiece")
+            }
             cell.dataset.row = row
             cell.dataset.col = col
             cell.addEventListener("click", () => {
@@ -51,6 +55,7 @@ function renderBoard() {
             gameBaord.appendChild(cell)
         }
     }
+    lastMove = null
 }
 
 function handlePlayerMove(col) {
@@ -82,6 +87,7 @@ function makeMove(col, player) {
     for(let row = rows - 1; row >= 0; row--) {
         if(board[row][col] === 0) {
             board[row][col] = player
+            lastMove = {row, col}
             renderBoard()
             return true
         }
